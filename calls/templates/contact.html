@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ contact.name|default:"New contact" }}{% endblock %}
+{% block content %}
+<h1>{{ contact.name|default:"New contact" }}</h1>
+<p class="lead"><a href="{% url 'contacts' %}">&larr; All contacts</a></p>
+<form class="card" method="post">
+  <h2>Details</h2>
+  <div class="pad">
+    {% csrf_token %}
+    <div class="grid">
+      {% for f in form %}
+        <div class="field" {% if f.name == 'address' %}style="grid-column:1/-1"{% endif %}>
+          <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}
+        </div>
+      {% endfor %}
+    </div>
+    <button class="primary">Save contact</button>
+  </div>
+</form>
+{% if contact %}
+<div class="card">
+  <h2>Call history</h2>
+  <table>
+    <thead><tr><th>When</th><th>Handled by</th><th>Notes</th></tr></thead>
+    <tbody>
+    {% for call in history %}
+      <tr><td>{{ call.created_at|date:"d M Y, h:i A" }}</td><td>{{ call.handled_by|default:"Not recorded" }}</td><td>{{ call.notes|default:"-" }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3" class="empty">No calls yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

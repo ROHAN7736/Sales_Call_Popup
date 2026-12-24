@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf_token }}">
+<title>{% block title %}Sales call desk{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'calls/app.css' %}">
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="{% url 'dashboard' %}"><i>&#9990;</i>Call Desk</a>
+  <div class="links">
+    <a href="{% url 'dashboard' %}" class="{% if page == 'dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="{% url 'contacts' %}" class="{% if page == 'contacts' %}active{% endif %}">Contacts</a>
+  </div>
+  <span id="live" class="live">Connecting</span>
+  <div class="user">
+    <div class="avatar">{{ request.user.get_username|slice:":1"|upper }}</div>
+    <span>{{ request.user.get_full_name|default:request.user.get_username }}</span>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+  </div>
+</nav>
+<div class="wrap">
+  {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</div>
+<div id="overlay"><div id="popup"></div></div>
+<script src="{% static 'calls/popup.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

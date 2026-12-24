@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff login</title>
+<link rel="stylesheet" href="{% static 'calls/app.css' %}">
+</head>
+<body>
+<div class="login">
+  <form class="card" method="post">
+    {% csrf_token %}
+    <div class="brand" style="margin-bottom:18px"><i>&#9990;</i>Call Desk</div>
+    <h1>Staff sign in</h1>
+    <p class="lead">Use the account your administrator gave you.</p>
+    {% if form.non_field_errors %}<ul class="errorlist" style="margin-bottom:12px">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    <div class="field"><label for="id_username">Username</label>{{ form.username }}</div>
+    <div class="field"><label for="id_password">Password</label>{{ form.password }}</div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="primary" style="width:100%">Sign in</button>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="lead">Live call activity for your sales team.</p>
+<div class="stats">
+  {% for label, value in stats %}<div class="stat"><span>{{ label }}</span><b>{{ value }}</b></div>{% endfor %}
+</div>
+<div class="card">
+  <h2>Recent calls</h2>
+  <table>
+    <thead><tr><th>Caller</th><th>Number</th><th>Handled by</th><th>Time</th><th>Notes</th></tr></thead>
+    <tbody id="recent">
+    {% for call in recent %}
+      <tr>
+        <td>{% if call.contact %}<a href="{% url 'contact_edit' call.contact.pk %}">{{ call.contact.name }}</a>{% else %}<span class="badge new">New</span>{% endif %}</td>
+        <td>{{ call.phone }}</td>
+        <td>{{ call.handled_by|default:"Awaiting" }}</td>
+        <td>{{ call.created_at|date:"d M, h:i A" }}</td>
+        <td class="muted">{{ call.notes|truncatechars:60|default:"-" }}</td>
+      </tr>
+    {% empty %}
+      <tr id="empty"><td colspan="5" class="empty">No calls yet. They appear here as they arrive.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("call:saved", () => location.reload());
+</script>
+{% endblock %}
